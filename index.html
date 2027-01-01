@@ -261,8 +261,8 @@ src="https://www.facebook.com/tr?id=2608974336263565&ev=PageView&noscript=1"
   var INVITE = "I5dl2q10YcRiOTk1";                  // sirf yahin invite code badalna hai
   var TELEGRAM_LINK = "https://t.me/+" + INVITE;
   var MIN_DWELL_MS = 2000;                           // kam se kam itna visible time (2 sec)
-  var DEDUP_KEY = "gautamjha_lead_sent";
-  var DEVICE_KEY = "gautamjha_lead_device";
+  var DEDUP_KEY = "gautamjha_Subscribe_sent";
+  var DEVICE_KEY = "gautamjha_Subscribe_device";
   var DEVICE_COOLDOWN_MS = 12 * 60 * 60 * 1000;
 
   // ---- Dwell time: sirf tab count hota hai jab page screen par visible ho ----
@@ -300,9 +300,9 @@ src="https://www.facebook.com/tr?id=2608974336263565&ev=PageView&noscript=1"
     try { localStorage.setItem(DEVICE_KEY, String(Date.now())); } catch(e){}
   }
 
-  function trackLead(){
+  function trackSubscribe(){
     if (typeof fbq === "function") {
-      fbq('track', 'Lead', { content_name: 'Learn with Trader Gautam Jha', content_category: 'Telegram Join' });
+      fbq('track', 'Subscribe', { content_name: 'Learn with Trader Gautam Jha', content_category: 'Telegram Join' });
     }
   }
   function trackFiltered(reason){
@@ -310,7 +310,7 @@ src="https://www.facebook.com/tr?id=2608974336263565&ev=PageView&noscript=1"
     if (typeof fbq === "function") fbq('trackCustom', 'FilteredClick', { reason: reason });
   }
 
-  // Redirect KABHI block ya delay nahi hota. Sirf Lead pixel filter hota hai.
+  // Redirect KABHI block ya delay nahi hota. Sirf Subscribe pixel filter hota hai.
   function handleJoin(e){
     if (e.isTrusted === false) { e.preventDefault(); return; }
     var now = Date.now(), reason = "";
@@ -323,7 +323,7 @@ src="https://www.facebook.com/tr?id=2608974336263565&ev=PageView&noscript=1"
 
     if (reason) { trackFiltered(reason); return; }
     markSent();
-    trackLead();
+    trackSubscribe();
     // no preventDefault, no setTimeout: native href navigation chalta rahe
   }
 
